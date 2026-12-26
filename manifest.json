@@ -1,0 +1,4 @@
+{"name":"Estaría bien","short_name":"Estaría bien","id":"./","start_url":"./","scope":"./","lang":"es","display":"standalone","background_color":"#0d4f43","theme_color":"#0d4f43",
+"icons":[{"src":"icono-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icono-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icono-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}],
+"shortcuts":[{"name":"Deseos","url":"./?v=deseos"},{"name":"Regalos","url":"./?v=regalos"}],
+"share_target":{"action":"./","method":"GET","params":{"title":"ctitulo","text":"ctexto","url":"curl"}}}
