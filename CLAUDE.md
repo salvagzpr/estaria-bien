@@ -1,5 +1,7 @@
 # Estaría bien
 
+> Normas comunes de los proyectos personales: leer antes el CLAUDE.md de salvagzpr/ops (privado). Si hay conflicto, prevalecen las de este archivo.
+
 Deseos propios en tres niveles y regalos para otras personas. Todo se da de alta, se cambia y se borra desde la aplicación.
 
 ## Normas de obligado cumplimiento
