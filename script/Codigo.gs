@@ -66,7 +66,8 @@ function deHtml_(h, url) {
   let r = null, m; const re = /<script[^>]+application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi;
   while (!r && (m = re.exec(h))) { try { r = halla_(JSON.parse(m[1].replace(/^\s*<!--|-->\s*$/g, '').replace(/[\u0000-\u001f]+/g, ' ')), /^(https?:\/\/schema\.org\/)?Product(Group)?$/, 0); } catch (e) { } }
   const meta = p => { const a = new RegExp('<meta[^>]+(?:property|name|itemprop)=["\']' + p + '["\'][^>]*>', 'i').exec(h), b = a && /content=(["'])([\s\S]*?)\1/i.exec(a[0]); return b ? texto_(b[2]) : ''; };
-  const o = { n: '', img: '', p: '', mon: '', tienda: meta('og:site_name') || url.replace(/^https:\/\/(www\.)?([^\/]+).*/, '$2'), url };
+  const o = { n: '', img: '', p: '', mon: '', tienda: '', url };
+  const sitio = meta('og:site_name'); o.tienda = sitio && !/^https?:/.test(sitio) ? sitio : url.replace(/^https:\/\/(www\.)?([^\/?]+).*/, '$2');
   if (r) {
     o.n = texto_(r.name); o.img = foto1_(r.image);
     const of = halla_(r.offers || r.hasVariant, /Offer$/, 0); if (of) { const ps = halla_(of.priceSpecification, /PriceSpecification$/, 0) || {}; o.p = precio_(of.price || of.lowPrice || ps.price); o.mon = String(of.priceCurrency || ps.priceCurrency || ''); }
@@ -80,7 +81,7 @@ const PUBLICA = /^https:\/\/(?!localhost|\d+\.\d+\.\d+\.\d+|\[)[\w.-]+\.[a-z]{2,
 function leer_(url) {
   url = String(url || '').trim(); if (!PUBLICA.test(url)) throw new Error('El enlace debe empezar por https://');
   const r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, headers: { 'Accept-Language': 'es-ES,es;q=0.9' } }); if (r.getResponseCode() !== 200) throw new Error('Esa tienda no deja leer la página (' + r.getResponseCode() + ').');
-  const o = deHtml_(r.getContentText(), url); if (!o.n || /captcha|robot|access denied|just a moment|^amazon\.\w+$/i.test(o.n)) throw new Error('Esa tienda no deja leer la página.'); return o;
+  const o = deHtml_(r.getContentText(), url); if (!o.n || /captcha|robot|challenge|access denied|just a moment|un momento|^amazon\.\w+$/i.test(o.n)) throw new Error('Esa tienda no deja leer la página.'); return o;
 }
 
 // ---------- Entradas ----------
