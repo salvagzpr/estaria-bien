@@ -1,0 +1,36 @@
+# Funcionamiento
+
+- `index.html`: estructura y estilos. `datos.js`: conexión con la hoja. `app.js`: todo lo demás. `sw.js` y `manifest.json`: instalación, uso sin cobertura y recepción de enlaces compartidos.
+- **Guardado:** primero en el dispositivo y después en la hoja. Sin cobertura queda en cola. Si dos dispositivos cambian la misma ficha, gana el último en enviar.
+- **Hoja:** pestañas «Deseos», «Precios» y «Regalos», una fila por ficha. Las columnas se localizan por su cabecera: se pueden mover, no renombrar. Todo se guarda como texto; los precios, con punto decimal.
+
+## Deseos
+
+- Niveles: Prioritario, No prioritario y Aleatorio. El tamaño de la letra refleja el nivel.
+- Se mueven con ⇅, desde la ficha o arrastrando en el ordenador. `mueve` renumera la columna «Orden» del nivel.
+- «Prestado» y «Regalo» no suman en los totales ni en «¿Qué me cabe?».
+- **¿Qué me cabe?:** recorre la lista por prioridad y añade cada cosa si cabe en lo que queda. Indica lo que no tiene precio.
+- **Repasar:** propone lo que lleva 90 días (`REPASO`) sin repasar.
+- «Ya lo tengo» y «Ya no lo quiero» pasan la ficha al historial, de donde se puede recuperar.
+
+## Precios
+
+- Cada precio guarda tienda, fecha, enlace y nota, y sirve para deseos y regalos («ID artículo»).
+- Precio actual: el más barato entre los últimos anotados de cada tienda. El mínimo visto se muestra aparte.
+- «En precio»: el actual es igual o inferior al objetivo.
+- `leer_` consulta la página de la tienda y toma nombre, foto y precio de los datos `schema.org/Product` o de las etiquetas `og:` y `product:`. Si no están, o la moneda no es el euro, no devuelve precio. Muchas tiendas grandes bloquean la lectura.
+
+## Regalos
+
+- Agrupados por persona, por fecha más próxima. Estados: Idea, Buscando, Comprado y Entregado.
+- «Entregado» lo pasa a «Ya hechos», con precio y qué tal ha gustado. Al apuntar otro para la misma persona, avisa de lo ya regalado.
+
+## Lista compartida
+
+El enlace lleva la lista comprimida tras `#lista=`. No pasa por la hoja: es una copia fija del momento.
+
+## Seguridad
+
+- El script solo alcanza su hoja (`spreadsheets.currentonly`) y puede consultar webs externas (`script.external_request`).
+- Con la clave se lee y se escribe todo. Quien tenga el enlace personal puede leer y cambiar los datos. Para anularlo, borrar la propiedad CLAVE, ejecutar `preparar` y después `verEnlace`.
+- Sin clave no se obtiene ningún dato.
