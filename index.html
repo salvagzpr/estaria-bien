@@ -3,56 +3,23 @@
 <title>Estaría bien</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Lista personal de deseos y regalos.">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0d4f43">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#c2274b">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icono.svg"><link rel="apple-touch-icon" href="icono-192.png">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1614);--ink:light-dark(#0f1f1b,#e8f1ee);--mut:light-dark(#4d615b,#9db3ac);--sua:light-dark(#eaf3f0,#16251f);--lin:light-dark(#c5d6d0,#2c4139);--ver:light-dark(#0d4f43,#8fdcc6);--sob:light-dark(#fff,#08201a);--lim:#d6f25c;--mal:light-dark(#a3271b,#ff9f90);--nav:60px}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}h1,h2,h3{line-height:1.15;text-wrap:balance}ul{list-style:none;padding:0}
-button,input,select,textarea{font:inherit;color:inherit}
-button,.bot{cursor:pointer;min-height:44px;border:1px solid var(--lin);background:var(--bg);border-radius:8px;padding:8px 14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
-button:disabled{opacity:.6}
-.pri{background:var(--ver);color:var(--sob);border-color:var(--ver);font-weight:650}.pel{border-color:transparent;color:var(--mal);background:none}
-input,select,textarea{width:100%;min-height:46px;border:1px solid var(--lin);background:var(--bg);border-radius:8px;padding:9px 12px}textarea{resize:vertical;field-sizing:content;min-height:84px}
-label{display:grid;gap:4px;font-weight:600;align-content:start}label input,label textarea,label select{font-weight:400}small,.mut{color:var(--mut);font-size:14px;font-weight:400}
-:focus-visible{outline:3px solid var(--ver);outline-offset:2px}a{color:var(--ver)}
-header{background:#0d4f43;color:#fff;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px}header h1{font-size:24px;flex:1;letter-spacing:-.01em}header button{background:none;color:#fff;border-color:#ffffff66}header #anade{background:var(--lim);color:#10231d;border-color:var(--lim);font-weight:650}
-nav{position:fixed;z-index:20;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--lin);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;border-radius:0;min-height:var(--nav);font-size:16px;color:var(--mut);background:none;padding:4px}nav [aria-current=true]{color:var(--ver);font-weight:700;box-shadow:inset 0 4px var(--ver)}
-main{padding:0 16px calc(var(--nav) + 32px + env(safe-area-inset-bottom));max-width:1320px;margin:auto}
-#aviso{padding:12px 16px;background:var(--sua);display:grid;gap:10px}
-.barra{padding:14px 0 4px;display:grid;gap:10px}.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:3px 16px}.chips button{flex:none;border-radius:99px;padding:6px 14px}.chips [aria-pressed=true]{background:var(--ver);color:var(--sob);border-color:var(--ver);font-weight:650}
-.fila{display:flex;gap:10px;flex-wrap:wrap}.fila>*{flex:1 1 auto}.her{gap:8px}.her button{padding:8px;font-size:15px}.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-/* El tamaño de la letra indica la prioridad: cuanto más importa, más grande se lee. */
-.niv{padding-top:22px}.niv>header{all:unset;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:6px;border-bottom:3px solid var(--ver)}.niv h2{flex:1;font-size:17px;white-space:nowrap}.niv ul{min-height:52px}
-.niv li{border-bottom:1px solid var(--lin);display:flex;align-items:center}.niv li.sobre{box-shadow:inset 0 4px var(--ver)}.niv.den ul{background:var(--sua)}
-.n1 .it b{font-size:23px;font-weight:750;letter-spacing:-.01em}.n2 .it b{font-size:18px;font-weight:600}.n3 .it b{font-size:16px;font-weight:450}
-.it{all:unset;box-sizing:border-box;cursor:pointer;flex:1;display:flex;gap:12px;align-items:center;padding:11px 0}.it:focus-visible{outline:3px solid var(--ver);outline-offset:2px}.it>.tx{flex:1}.it b{display:block;line-height:1.2;overflow-wrap:anywhere}.it small{display:block;margin-top:2px}
-.it img{width:50px;height:50px;object-fit:contain;border-radius:6px;background:#fff;flex:none}.pr{text-align:right;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
-.ok{display:block;width:fit-content;margin-left:auto;background:var(--lim);color:#10231d;border-radius:4px;padding:1px 7px;font-size:13px;font-weight:700}
-.mv{border:0;background:none;color:var(--mut);width:44px;padding:0;flex:none;font-size:20px}
-.vacio{padding:22px 0;color:var(--mut)}
-dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(640px,100vw);max-width:100vw;max-height:100dvh;border-radius:14px}dialog::backdrop{background:#04100ccc}
-@media(max-width:719px){dialog{width:100vw;height:100dvh;border-radius:0;margin:0}}
-.cab{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--lin)}.cab h2{flex:1;font-size:20px;overflow-wrap:anywhere}
-.cu{padding:16px;display:grid;gap:18px}.foto{width:100%;height:210px;object-fit:contain;border-radius:10px;background:#fff}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--lin);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;padding:6px 4px;font-size:15px;line-height:1.15}.seg button+button{border-left:1px solid var(--lin)}.seg [aria-pressed=true]{background:var(--ver);color:var(--sob);font-weight:650}
-.blo{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--lin)}.blo h3{font-size:17px}.nota{white-space:pre-line;overflow-wrap:anywhere}
-.cif .ok{margin-left:0}.cif{display:flex;gap:24px;flex-wrap:wrap}.cif b{display:block;font-size:24px;line-height:1.1;font-variant-numeric:tabular-nums}
-.pl li{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--lin);padding:4px 0}.pl span{flex:1}.pl b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.chk{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:#0d4f43}
-.err{color:var(--mal)}#msg{position:fixed;z-index:99;inset:auto 16px calc(var(--nav) + 16px);background:#0f1f1b;color:#fff;border:0;padding:12px 16px;border-radius:10px;width:auto;margin:0 auto;max-width:560px}
-@media(min-width:900px){main{padding-inline:24px}#niveles{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:32px;align-items:start}.niv li[draggable]{cursor:grab}#regalos .grupos{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}nav{grid-template-columns:repeat(3,180px);justify-content:center}.chips{flex-wrap:wrap}}
-</style></head><body>
-<header><h1 id="tit">Estaría bien</h1><button id="mas" aria-label="Opciones">⋯</button><button id="anade">Añadir</button></header>
+<link rel="preload" href="letras/shrikhand.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=3">
+</head><body data-h="dia" data-v="deseos">
+<header id="calle"><svg id="cielo" viewBox="0 0 800 92" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div id="rotulo"><h1>Estaría bien</h1><button id="mas" aria-label="Opciones">☰</button></div></header>
+<div class="toldo" aria-hidden="true"></div>
 <div id="aviso" hidden></div>
 <main>
-<section id="deseos"><div class="barra"><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en mis deseos"><div class="chips" id="fc"></div><div class="fila her"><button id="cabe">¿Qué me cabe?</button><button id="repasa">Repasar</button><button id="comp">Compartir</button></div></div><div id="niveles"></div></section>
-<section id="regalos" hidden><div class="barra"><div class="chips" id="fr"></div></div><div class="grupos" id="lr"></div></section>
-<section id="historial" hidden><div class="barra"><div class="chips" id="fh"></div></div><div id="lh"></div></section>
+<section id="deseos"><div class="colg"><button id="cabe">¿Qué me cabe?</button><button id="repasa">Repasar</button><button id="ordena" aria-pressed="false">Ordenar</button><button id="comp">Compartir</button></div>
+<div class="busc"><input id="q" type="search" placeholder="Buscar" aria-label="Buscar en mis deseos"><div class="dep" id="fc"></div></div><div id="niveles"></div></section>
+<section id="regalos" hidden><div class="pest" id="fr"></div><div id="lr"></div></section>
+<section id="historial" hidden><div class="pest cen" id="fh"></div><div id="lh"></div></section>
 <section id="ajena" hidden></section>
 </main>
-<nav><button data-v="deseos">Deseos</button><button data-v="regalos">Regalos</button><button data-v="historial">Historial</button></nav>
-<dialog id="dlg"></dialog><div id="msg" popover="manual" role="status"></div>
-<script src="datos.js?v=2"></script><script src="app.js?v=2"></script>
+<nav><button data-v="deseos"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 3h26v6a4 4 0 0 1-8.6 0 4 4 0 0 1-8.7 0A4 4 0 0 1 3 9zM5 13v12h22V13M12 25v-8h8v8"/></svg>Deseos</button><button data-v="regalos"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M5 13h22v12H5zM3 8h26v5H3zM16 8v17M16 8C5 8 8-2 16 8c8-10 11 0 0 0z"/></svg>Regalos</button><button id="anade"><b aria-hidden="true">+</b><span>Añadir</span></button><button data-v="historial"><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M7 2h18v23l-3-2-3 2-3-2-3 2-3-2-3 2zM11 8h10M11 13h10M11 18h6"/></svg>Historial</button></nav>
+<dialog id="dlg"><div id="dc"></div></dialog><div id="msg" popover="manual" role="status"></div>
+<script src="dibujos.js?v=3"></script><script src="escena.js?v=3"></script><script src="datos.js?v=3"></script><script src="fichas.js?v=3"></script><script src="app.js?v=3"></script>
 </body></html>

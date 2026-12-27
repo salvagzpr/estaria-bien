@@ -1,5 +1,12 @@
 # Novedades
 
+## 27/12/2026 · La tienda
+- Diseño nuevo: una tienda de barrio con escaparate, perchero, cesto y mesa de envolver. La calle cambia con la hora.
+- Cada cosa se dibuja sola según su nombre y su color. Se puede elegir otro dibujo o poner una foto.
+- «Deshacer» al borrar, mover o descartar, y recuperación de lo escrito si se sale sin guardar.
+- Gráfica de precios, «Sacar algo al azar», aviso de repetidos y recordatorio de regalos en Google Calendar.
+- Corregidos varios fallos: véase la revisión en la documentación.
+
 ## 26/12/2026 · Opciones de conexión, apartadas
 - El enlace personal pasa al final de Opciones, plegado en «Conectar otro dispositivo».
 
