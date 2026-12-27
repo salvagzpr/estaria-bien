@@ -1,5 +1,5 @@
 /**
- * Estaría bien: une la hoja de cálculo privada con la aplicación (página en GitHub).
+ * Wishlist: une la hoja de cálculo privada con la aplicación (página en GitHub).
  * Script vinculado a la hoja: solo puede tocar esa hoja (permiso spreadsheets.currentonly).
  * POST con la clave personal: leer, guardar y consultar la página de un producto (nombre, foto y precio).
  * GET: no devuelve ningún dato.
