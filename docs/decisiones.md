@@ -10,3 +10,4 @@
 - 27/12/2026. El dibujo elegido se guarda en la columna «Foto», para no cambiar la hoja ni el script.
 - 27/12/2026. Descartado preguntar antes de borrar: es más rápido borrar y poder deshacer.
 - 27/12/2026. Descartadas las ilustraciones ajenas: dibujos propios, sin licencias que vigilar y con color cambiante.
+- 27/12/2026. La aplicación pasa a llamarse «Wishlist» (petición de Salvador). Solo cambia el nombre visible: se mantienen repositorio, dirección, `id` y ámbito del manifest, claves `eb-*` y caché `eb-`, para no perder datos ni la instalación. El icono no lleva texto y no cambia.
