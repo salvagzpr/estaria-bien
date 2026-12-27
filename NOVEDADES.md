@@ -1,5 +1,10 @@
 # Novedades
 
+## 27/12/2026 · Ahora se llama Wishlist
+- Cambia el nombre en la cabecera, la pestaña y la aplicación instalada.
+- Las copias que guarde desde Opciones se llaman «wishlist-fecha».
+- La dirección, los datos y el enlace personal son los mismos.
+
 ## 27/12/2026 · La tienda
 - Diseño nuevo: una tienda de barrio con escaparate, perchero, cesto y mesa de envolver. La calle cambia con la hora.
 - Cada cosa se dibuja sola según su nombre y su color. Se puede elegir otro dibujo o poner una foto.

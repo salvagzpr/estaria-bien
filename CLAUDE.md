@@ -1,4 +1,6 @@
-# Estaría bien
+# Wishlist
+
+Antes «Estaría bien». El repositorio, la dirección y las claves conservan el nombre antiguo.
 
 > Normas comunes de los proyectos personales: leer antes el CLAUDE.md de salvagzpr/ops (privado). Si hay conflicto, prevalecen las de este archivo.
 

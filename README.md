@@ -1,4 +1,4 @@
-# Estaría bien
+# Wishlist
 
 Aplicación personal con dos listas: lo que me gustaría tener, en tres niveles de prioridad, y los regalos para otras personas.
 
