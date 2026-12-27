@@ -10,6 +10,7 @@
 - **Tique** (Historial): papel que sale de la ranura.
 - **Caja registradora** (¿Qué me cabe?): importe y billetes.
 - **Toldo:** rojo en Deseos, verde en Regalos y azul en Historial.
+- **Portátil:** con menos de 760 px de alto, la cabecera se compacta.
 - **Letra:** Shrikhand para rótulos, Sofia Sans Condensed para leer y Red Hat Mono para el tique. Las tres con licencia OFL, en `letras/`.
 - **Botones:** esquinas cortadas, letreros colgados y estrella de oferta en «Añadir». Sin cápsulas ni fichas redondeadas.
 - **Movimiento:** responde a algo: el toldo se abre al entrar, la percha y la etiqueta se balancean al tocarlas, el objeto viaja al cambiar de nivel. Se anula con la opción de reducir movimiento.
