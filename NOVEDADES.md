@@ -1,5 +1,8 @@
 # Novedades
 
+## 28/12/2026 · Logo nuevo sin desinstalar
+- El logo del móvil cambia por pasos hasta llegar al nuevo. Durante unos días puede verse una mezcla del antiguo y el nuevo.
+
 ## 28/12/2026 · Nombres más claros
 - «No prioritario» pasa a llamarse «Conveniente», y «Aleatorio», «¿Capricho?».
 - «¿Qué me cabe?» se llama ahora «¿Qué puedo permitirme?».
