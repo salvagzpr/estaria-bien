@@ -6,10 +6,10 @@
 
 ## Deseos
 
-- Niveles: Prioritario (escaparate), No prioritario (perchero) y Aleatorio (cesto).
+- Niveles: Prioritario (escaparate), Conveniente (perchero) y ¿Capricho? (cesto). La hoja sigue guardando «No prioritario» y «Aleatorio»: `NOMBRE`, en `fichas.js`, solo cambia lo que se lee.
 - Se mueven desde la ficha, con «Ordenar» y tocando el objeto, o arrastrando en el ordenador. `mueve` renumera la columna «Orden» del nivel.
-- «Prestado» y «Regalo» no suman en los totales ni en «¿Qué me cabe?».
-- **¿Qué me cabe?:** recorre la lista por prioridad y añade cada cosa si cabe en lo que queda. Indica lo que no tiene precio.
+- «Prestado» y «Regalo» no suman en los totales ni en «¿Qué puedo permitirme?».
+- **¿Qué puedo permitirme?:** recorre la lista por prioridad y añade cada cosa si cabe en lo que queda. Indica lo que no tiene precio.
 - **Repasar:** propone lo que lleva 90 días (`REPASO`) sin repasar.
 - «Sacar algo al azar» abre un deseo cualquiera del cesto.
 - Borrar, mover y descartar se pueden deshacer durante 8 segundos.
@@ -20,6 +20,7 @@
 
 - Cada precio guarda tienda, fecha, enlace y nota, y sirve para deseos y regalos («ID artículo»).
 - Precio actual: el más barato entre los últimos anotados de cada tienda. El mínimo visto se muestra aparte.
+- Sin enlace, la ficha ofrece «Buscar en Amazon»: abre la búsqueda en el navegador. La aplicación no lee Amazon.
 - «En precio»: el actual es igual o inferior al objetivo.
 - `leer_` consulta la página de la tienda y toma nombre, foto y precio de los datos `schema.org/Product` o de las etiquetas `og:` y `product:`. Si no están, o la moneda no es el euro, no devuelve precio. Muchas tiendas grandes bloquean la lectura.
 

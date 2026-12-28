@@ -2,6 +2,8 @@
 
 - Comprobar en el móvil: instalación desde Chrome, «Compartir» desde una tienda y fluidez de las animaciones.
 - Lectura de precios en Amazon, sin probar.
+- «Buscar en Amazon»: comprobar en el móvil que se abre ordenado por valoración.
+- Nota 13, por decidir: Salvador comparte desde Amazon los productos que le convenzan, o se buscan opciones en otras tiendas con valoraciones públicas. Una vía oficial de datos de Amazon exigiría estudiar requisitos y coste.
 
 ## Mejoras propuestas, sin decidir
 
