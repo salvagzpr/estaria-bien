@@ -39,21 +39,21 @@ with sync_playwright() as p:
     # Atrás desde «Anotar un precio» vuelve a la ficha; desde la ficha, cierra.
     ck('Anotar un precio');g.go_back();w();assert g.locator('[data-ap]').is_visible();ck('✕') if 0 else g.locator('[data-bp]').last.click();assert g.locator('.pl li').count()==2;ck('Deshacer');assert g.locator('.pl li').count()==3
     # Tocar el nivel en el que ya está no lo cambia de puesto; lo escrito se guarda aunque se salga con Atrás.
-    ck('No prioritario');ck('Prestado');g.locator('#qn').press_sequentially('Luis');g.fill('#cn','Pregunté ayer');g.locator('[data-cn]').click();g.fill('#qn','Luis M');g.go_back();w(1300);assert not g.locator('#dlg').is_visible();z=por('Botas');assert (z['via'],z['quien'],z['niv'],z['ord'],z['url'])==('Prestado','Luis M','No prioritario','3','https://www.tienda.es/botas') and 'Pregunté ayer' in z['nota'],z
+    ck('Conveniente');ck('Prestado');g.locator('#qn').press_sequentially('Luis');g.fill('#cn','Pregunté ayer');g.locator('[data-cn]').click();g.fill('#qn','Luis M');g.go_back();w(1300);assert not g.locator('#dlg').is_visible();z=por('Botas');assert (z['via'],z['quien'],z['niv'],z['ord'],z['url'])==('Prestado','Luis M','No prioritario','3','https://www.tienda.es/botas') and 'Pregunté ayer' in z['nota'],z
     # Renombrar arrastra el nombre a sus precios
     g.locator('[data-d=d2]').click();ck('Editar');g.fill('#n','Botas altas');ck('Guardar');ck('Cerrar');w(1300);assert {v['n'] for v in H['precios'].values()}=={'Botas altas'}
     # Formulario a medias: se recupera
     g.locator('#anade').click();g.fill('#x','Bici');ck('Para mí');g.fill('#k','talla M');g.go_back();w(600);ck('Recuperar');assert g.input_value('#k')=='talla M' and g.input_value('#n')=='Bici';assert g.locator('#vp svg').count()==1;s('03-nuevo');ck('Guardar');w();assert g.get_by_text('Bici').first.is_visible()
     # Repetido
-    g.locator('#anade').click();g.fill('#x','polainas');ck('Para mí');g.locator('#n').press_sequentially(' ');assert 'Ya está en «Aleatorio»' in tx('#rep');ck('Cerrar');w()
+    g.locator('#anade').click();g.fill('#x','polainas');ck('Para mí');g.locator('#n').press_sequentially(' ');assert 'Ya está en «¿Capricho?»' in tx('#rep');ck('Cerrar');w()
     # Ordenar y deshacer
     ck('Ordenar');g.locator('[data-d=d6]').click();s('04-mover');ck('Prioritario');w(700);assert g.locator('.e1 [data-li=d6]').count()==1;ck('Deshacer');w();assert g.locator('.e3 [data-li=d6]').count()==1
     g.locator('[data-d=d6]').click();ck('Prioritario');w(700);g.locator('[data-d=d6]').click();ck('Al principio');ck('Cerrar');w(1200);ck('Hecho');assert [x['n'] for x in sorted((v for v in H['deseos'].values() if v['niv']=='Prioritario'),key=lambda v:int(v['ord']))]==['Prismáticos','Piano portátil','Chaqueta de montaña']
     # Enlace, compartir desde el móvil y tienda que no deja leer
     g.locator('#anade').click();g.fill('#x','https://t.es/1');ck('Para mí');g.wait_for_selector('#n');assert g.input_value('#n')=='Crampones <b>';ck('Guardar');w(1200);assert any(v['p']=='89.95' for v in H['precios'].values())
-    g.goto(O+'?ctitulo=Gorra&ctexto='+U.quote('Gorra https://amazon.es/x'));w(500);ck('Para mí');g.wait_for_selector('#n');assert g.input_value('#n')=='Gorra' and g.input_value('#u')=='https://amazon.es/x';ck('Aleatorio');ck('Guardar');w(700)
+    g.goto(O+'?ctitulo=Gorra&ctexto='+U.quote('Gorra https://amazon.es/x'));w(500);ck('Para mí');g.wait_for_selector('#n');assert g.input_value('#n')=='Gorra' and g.input_value('#u')=='https://amazon.es/x';ck('¿Capricho?');ck('Guardar');w(700)
     # Presupuesto: no cuenta lo prestado
-    ck('¿Qué me cabe?');ck('+50');ck('+20');ck('+20');x=tx('#r');assert 'Crampones' in x and '0,05 €' in x and 'Botas' not in x,x;s('05-cabe');ck('Cerrar');w()
+    ck('¿Qué puedo permitirme?');ck('+50');ck('+20');ck('+20');x=tx('#r');assert 'Crampones' in x and '0,05 €' in x and 'Botas' not in x,x;s('05-cabe');ck('Cerrar');w()
     # Repaso, con deshacer
     assert tx('#repasa')=='Repasar (2)';g.locator('#repasa').click();s('06-repaso');ck('Ya no lo quiero');ck('Deshacer');assert 'Piano' in tx('.vit h2');ck('Lo sigo queriendo');ck('Ya no lo quiero');assert g.get_by_text('Repaso terminado').is_visible();ck('Cerrar');w(1200);assert por('Piano portátil')['est']=='Pendiente' and por('Chaqueta de montaña')['est']=='Descartado'
     # Al azar
@@ -75,7 +75,7 @@ with sync_playwright() as p:
         nav(v);assert g.evaluate('document.documentElement.scrollWidth')<=390,v
     nav('deseos')
     # Sin cobertura: se guarda y se envía al volver
-    SIN[0]=1;g.locator('[data-d=d5]').click();ck('Aleatorio');ck('Cerrar');w(1200);assert g.locator('#aviso').is_visible();SIN[0]=0;g.evaluate('DATOS.envia()');w(900);assert H['deseos']['d5']['niv']=='Aleatorio'
+    SIN[0]=1;g.locator('[data-d=d5]').click();ck('¿Capricho?');ck('Cerrar');w(1200);assert g.locator('#aviso').is_visible();SIN[0]=0;g.evaluate('DATOS.envia()');w(900);assert H['deseos']['d5']['niv']=='Aleatorio'
     # Enlace que deja de valer: se vuelve a pedir
     K='b'*40;g.evaluate('DATOS.trae()');w(600);assert g.get_by_text('ya no vale').is_visible()
     # Iconos
