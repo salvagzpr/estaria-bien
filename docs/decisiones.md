@@ -14,3 +14,4 @@
 - 28/12/2026. Notas 11 y 12 de Salvador: «Conveniente», «¿Capricho?» y «¿Qué puedo permitirme?». Solo cambia el texto visible; los valores de la hoja se conservan para no convertir datos.
 - 28/12/2026. Nota 13 (opciones automáticas de Amazon en 2 o 3 rangos de precio, con 4,5 o más y muchas compras): sin resolver. Claude no tiene permitido el acceso a Amazon y no se buscan rodeos. De momento, enlace a la búsqueda. Opciones en `pendientes.md`.
 - 28/12/2026. El icono lleva `?v=` en `manifest.json` e `index.html`: con la misma dirección, el móvil podía no detectar el cambio.
+- 28/12/2026. Salvador acepta por ahora el botón «Buscar en Amazon» y se cierra la nota 13. La versión automática no está hecha.
