@@ -1,5 +1,11 @@
 # Novedades
 
+## 28/12/2026 · Nombres más claros
+- «No prioritario» pasa a llamarse «Conveniente», y «Aleatorio», «¿Capricho?».
+- «¿Qué me cabe?» se llama ahora «¿Qué puedo permitirme?».
+- En lo que no tiene enlace, «Buscar en Amazon» abre la búsqueda por su nombre, ordenada por valoración.
+- El icono usa una dirección nueva para que el móvil lo renueve.
+
 ## 27/12/2026 · Ahora se llama Wishlist
 - Cambia el nombre en la cabecera, la pestaña y la aplicación instalada.
 - Las copias que guarde desde Opciones se llaman «wishlist-fecha».
